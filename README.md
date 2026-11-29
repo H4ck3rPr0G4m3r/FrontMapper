@@ -6,6 +6,8 @@ A map maker for [OpenFront](https://openfront.io). Pick countries, provinces or 
 
 It is a static web app (GitHub Pages). Playing locally and opening the pull request are handled by FrontMapper Companion, a separate download.
 
+**Play on TeamStats** opens [TeamStats](https://teamstats.pro)' map creator in a new tab and hands it the map, so it can be uploaded and played without a download. The page-to-page contract is in [docs/teamstats-handoff.md](docs/teamstats-handoff.md).
+
 ## Development
 
 ```sh

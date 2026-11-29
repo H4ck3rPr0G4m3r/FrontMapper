@@ -11,7 +11,7 @@ import { InfoTab } from './InfoTab';
 import { ExportActions } from './ExportActions';
 import { editOnEarth } from '../../state/conversion';
 import { AutoSaver } from '../../state/autosave';
-import { currentProjectState, exportState, saveProjectFile } from '../../state/projectIO';
+import { currentProjectState, exportState, playState, saveProjectFile } from '../../state/projectIO';
 import { backToStart } from '../../state/session';
 import { loadFlags } from '../../state/flags';
 import type { Overlay } from '../../render/overlay';
@@ -49,6 +49,7 @@ export function Editor({ onReady }: Props) {
     canRedo.value = controller.history.canRedo;
     busy.value = false;
     if (exportState.value.phase === 'error') exportState.value = { phase: 'idle' };
+    if (playState.value.phase === 'error' || playState.value.phase === 'sent') playState.value = { phase: 'idle' };
     controller.onNationPicked = () => (sideTab.value = 'nations');
     const onKey = (e: KeyboardEvent) => {
       if (alignOpen.value) return;

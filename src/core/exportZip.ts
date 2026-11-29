@@ -19,8 +19,24 @@ export interface ExportInput {
 
 export const PREVIEW_MAX_WIDTH = 1200;
 
-/** Build the export zip: `<folder>/image.png`, `<folder>/info.json`, credits, manifest and preview. */
-export async function buildExportZip(p: ExportInput): Promise<Uint8Array> {
+/** Everything an export contains, before it is zipped (also what "Play on TeamStats" sends). */
+export interface ExportParts {
+  /** Folder name in `map-generator/assets/maps/`. */
+  folder: string;
+  /** Name shown to players. */
+  displayName: string;
+  imagePng: Uint8Array;
+  /** OpenFront's info.json, as an object. */
+  info: object;
+  /** frontmapper.json. */
+  manifest: Record<string, unknown>;
+  /** CREDITS.md snippet (Markdown). */
+  credits: string;
+  /** The map as it looks after the generator runs, at most PREVIEW_MAX_WIDTH wide. */
+  previewPng: Uint8Array;
+}
+
+export function buildExportParts(p: ExportInput): ExportParts {
   const info = buildInfoJson(p.meta, p.nations);
   const errors = validateInfo(info);
   if (errors.length) throw new Error(`info.json is not valid: ${errors.join('; ')}`);
@@ -41,16 +57,34 @@ export async function buildExportZip(p: ExportInput): Promise<Uint8Array> {
     sources: p.sources,
     createdAt: new Date().toISOString(),
   };
+  return {
+    folder: ids.folder,
+    displayName: display,
+    imagePng: encodeImagePng(p.grid),
+    info,
+    manifest,
+    credits: creditsSnippet(p.sources, display),
+    previewPng: renderPreview(sim.grid),
+  };
+}
+
+/** Zip the parts: `<folder>/image.png`, `<folder>/info.json`, credits, manifest and preview. */
+export function zipExportParts(x: ExportParts): Uint8Array {
   return zipSync(
     {
-      [`${ids.folder}/image.png`]: [encodeImagePng(p.grid), { level: 0 }],
-      [`${ids.folder}/info.json`]: strToU8(JSON.stringify(info, null, 2) + '\n'),
-      'CREDITS.md.snippet': strToU8(creditsSnippet(p.sources, display)),
-      'frontmapper.json': strToU8(JSON.stringify(manifest, null, 2) + '\n'),
-      'preview.png': [renderPreview(sim.grid), { level: 0 }],
+      [`${x.folder}/image.png`]: [x.imagePng, { level: 0 }],
+      [`${x.folder}/info.json`]: strToU8(JSON.stringify(x.info, null, 2) + '\n'),
+      'CREDITS.md.snippet': strToU8(x.credits),
+      'frontmapper.json': strToU8(JSON.stringify(x.manifest, null, 2) + '\n'),
+      'preview.png': [x.previewPng, { level: 0 }],
     },
     { level: 6 },
   );
+}
+
+/** Build the export zip. */
+export async function buildExportZip(p: ExportInput): Promise<Uint8Array> {
+  return zipExportParts(buildExportParts(p));
 }
 
 /** "After export" render, downsampled first so it stays cheap on huge maps. */
