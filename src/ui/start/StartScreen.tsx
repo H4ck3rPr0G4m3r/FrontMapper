@@ -8,6 +8,10 @@ import { offlineReady, online } from '../../state/offline';
 import { readFile } from '../download';
 import './start.css';
 
+/** The author credit below is a legal notice under the licence's additional terms (see NOTICE). Keep it. */
+const AUTHOR_URL = 'https://github.com/H4ck3rPr0G4m3r';
+const REPO_URL = 'https://github.com/H4ck3rPr0G4m3r/FrontMapper';
+
 function ago(t: number) {
   const s = (Date.now() - t) / 1000;
   if (s < 60) return 'just now';
@@ -217,7 +221,16 @@ export function StartScreen() {
           )}
         </section>
       </div>
-      <footer class="start-foot">FrontMapper was made with the help of AI.</footer>
+      <footer class="start-foot">
+        <span>
+          FrontMapper Studio by <a href={AUTHOR_URL} target="_blank" rel="noopener">H4ck3rPr0G4m3r</a>
+        </span>
+        <a href={`${REPO_URL}#licence`} target="_blank" rel="noopener">
+          <i aria-hidden="true" class="ph ph-github-logo" />
+          Source and licence (AGPL-3.0)
+        </a>
+        <span class="start-foot-ai">Made with the help of AI.</span>
+      </footer>
     </main>
   );
 }

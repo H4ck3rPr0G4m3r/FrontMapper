@@ -1,5 +1,7 @@
 # FrontMapper Studio
 
+By [H4ck3rPr0G4m3r](https://github.com/H4ck3rPr0G4m3r). Licensed under the AGPL-3.0 with an attribution requirement, see [Licence](#licence).
+
 A map maker for [OpenFront](https://openfront.io). Pick countries, provinces or a drawn area on a satellite view and convert it, or start from a blank map. Then touch it up with the editor's tools, check what the game's generator will delete, place nations, and export a zip ready for `map-generator/assets/maps/`.
 
 It is a static web app (GitHub Pages). Playing locally and opening the pull request are handled by FrontMapper Companion, a separate download.
@@ -89,3 +91,15 @@ only the data the nations came from.
 | Flags, `info.json` schema | OpenFrontIO | AGPL-3.0 |
 
 Exports include a `CREDITS.md.snippet` with the lines to merge into OpenFront's `CREDITS.md`. `public/data/SOURCES.md` records the exact data versions.
+
+## Licence
+
+Copyright (C) 2026 H4ck3rPr0G4m3r. FrontMapper Studio is free software under the [GNU Affero General Public License v3](LICENSE), with additional terms in [NOTICE](NOTICE).
+
+You can use, study, change and host it, as long as:
+
+- **You credit it visibly.** Any copy or work based on it, including ports to another framework or language, shows "Based on FrontMapper Studio by H4ck3rPr0G4m3r" with a working link to this repository, on its first screen or an About view one click away. The credit stays readable and is not removed or shortened.
+- **You don't pass it off as your own.** A modified version says it is based on FrontMapper Studio and is marked as changed. The FrontMapper name and icon are not licensed as the name of another product.
+- **You share your source.** If people use your version over the web, they get its full source under the same licence and terms.
+
+Maps you make with FrontMapper are yours and need no credit to FrontMapper (the map data they are built from still has its own credits, see above). The exact wording in [NOTICE](NOTICE) is what applies.

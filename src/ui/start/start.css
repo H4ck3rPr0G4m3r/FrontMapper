@@ -1,5 +1,10 @@
 .start { max-width: 1120px; min-height: 100dvh; margin: 0 auto; padding: 56px 32px 28px; display: flex; flex-direction: column; }
-.start-foot { margin-top: auto; padding-top: 48px; color: var(--faint); font-size: 11px; }
+.start-foot { margin-top: auto; padding-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; color: var(--dim); font-size: 12px; }
+.start-foot a { display: inline-flex; align-items: center; gap: 5px; color: var(--txt); text-decoration: none; border-bottom: 1px solid var(--line-hi); transition: border-color .12s var(--ease); }
+.start-foot a:hover, .start-foot a:focus-visible { border-color: var(--txt); }
+.start-foot a i { font-size: 14px; }
+.start-foot-ai { margin-left: auto; color: var(--faint); }
+@media (max-width: 520px) { .start-foot-ai { margin-left: 0; } }
 
 .start-head { display: flex; align-items: center; gap: 10px; margin-bottom: 44px; }
 .start-head > i { font-size: 22px; }

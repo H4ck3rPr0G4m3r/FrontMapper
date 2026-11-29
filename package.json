@@ -2,6 +2,9 @@
   "name": "frontmapper-studio",
   "private": true,
   "version": "0.1.0",
+  "license": "SEE LICENSE IN NOTICE",
+  "author": "H4ck3rPr0G4m3r (https://github.com/H4ck3rPr0G4m3r)",
+  "repository": "github:H4ck3rPr0G4m3r/FrontMapper",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,0 +1,87 @@
+FrontMapper Studio
+Copyright (C) 2026 H4ck3rPr0G4m3r
+https://github.com/H4ck3rPr0G4m3r/FrontMapper
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, version 3 of the License, together with the
+additional terms below. See LICENSE for the full licence text.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details.
+
+
+ADDITIONAL TERMS (section 7 of the GNU Affero General Public License)
+=====================================================================
+
+These terms are part of the licence. Anyone who conveys this program, or
+a work based on it, or lets users interact with it over a network (for
+example by hosting it on a website), must follow them. They apply to the
+whole program and to every work based on it, including ports and
+translations of its code, user interface text, styles and assets into
+another language or framework.
+
+1. Visible credit (section 7(b))
+
+   Every copy and every work based on this program must show this credit
+   in its user interface:
+
+       Based on FrontMapper Studio by H4ck3rPr0G4m3r
+       https://github.com/H4ck3rPr0G4m3r/FrontMapper
+
+   - The link must be a working, clickable link to the address above.
+   - It must be on the first screen users see, or on an "About" or
+     "Credits" view that is reachable in one click from that screen. In
+     a tool embedded in a larger website, the page that hosts the tool
+     counts as that screen.
+   - It must be readable: no smaller than the surrounding body text, not
+     hidden, not hidden behind hover, and not obscured by colour, opacity
+     or position.
+   - The credit already shown in this program's start screen and in its
+     README is a legal notice under section 7(b). It must be kept intact.
+     It may be restyled or translated, but not removed or shortened.
+
+2. No misrepresentation of origin (section 7(c))
+
+   - A modified version must not claim, in its interface, documentation,
+     store listing or promotion, to be original work or to have been
+     written from scratch.
+   - A modified version must be marked as changed, for example
+     "Based on FrontMapper Studio by H4ck3rPr0G4m3r, modified by <you>".
+
+3. Name (section 7(e))
+
+   This licence does not grant any right to use the name "FrontMapper"
+   or "FrontMapper Studio", or the FrontMapper icon, as the name or brand
+   of another product or service, beyond the credit required above and
+   truthful statements about the origin of a work.
+
+4. Source code for network users (section 13, restated)
+
+   If you run a modified version on a server or website that people use,
+   you must offer them the complete source code of your version, under
+   this same licence and with these same additional terms, for example
+   through a "Source" link next to the credit.
+
+These additional terms may not be removed from any copy or work based on
+this program. A copy or work that does not meet them is not licensed, and
+its rights under this licence end as described in section 8.
+
+
+WHAT THESE TERMS DO NOT COVER
+=============================
+
+Maps you make with FrontMapper Studio (the exported image.png, info.json,
+project files and zips) are your own work. They do not have to credit
+FrontMapper Studio and are not covered by this licence. The open data they
+are built from has its own credit requirements, listed in the README and
+in each export's CREDITS.md.snippet.
+
+Third-party data and assets bundled with the program (OpenStreetMap,
+geoBoundaries, GeoNames, Natural Earth, OpenFront flags and schema, and
+the rest listed in the README) stay under their own licences.
+
+Contact for licensing: open an issue at
+https://github.com/H4ck3rPr0G4m3r/FrontMapper/issues
