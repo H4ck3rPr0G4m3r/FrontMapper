@@ -20,9 +20,9 @@ Dev-only extras:
 
 - `?fixture=render&editor=1` opens the editor on a generated test map.
 - `npm run data` rebuilds `public/data/` from Natural Earth and OpenFront (needs network).
-- `npm run verify:generator` checks that the Checks tab predicts exactly what OpenFront's Go
-  map generator removes. It needs git and Go (on `PATH`, or unpacked into `.cache/go`), keeps a
-  shallow OpenFrontIO checkout in `.cache/ofio`, runs 5 fixture maps and exits 1 on any
+- `npm run verify:generator` checks that the Checks tab predicts exactly what OpenFront's map
+  generator (`npm run gen-maps`) removes. It needs git and npm, keeps a shallow OpenFrontIO
+  checkout with its dependencies in `.cache/ofio`, runs 5 fixture maps and exits 1 on any
   mismatch. Add `-- --zip path/to/export.zip` to check an exported map too.
 
 Some machines intercept TLS. The npm scripts that reach the network run Node with `--use-system-ca`, so it trusts the Windows/macOS certificate store; they never turn verification off.
@@ -33,7 +33,7 @@ Some machines intercept TLS. The npm scripts that reach the network run Node wit
 
 `.github/workflows/generator-drift.yml` runs `npm run verify:generator` against the latest OpenFrontIO
 every Monday (and on pull requests that touch `src/core/generator.ts`). When the Checks tab stops
-matching the Go generator it opens an issue, and closes it once they match again.
+matching OpenFront's generator it opens an issue, and closes it once they match again.
 
 ## Offline
 
