@@ -1,7 +1,7 @@
 /**
- * TypeScript port of the OpenFront map generator's removal passes
- * (map-generator/map_generator.go: removeSmallIslands, processWater, majorityNeighborType).
- * If this ever disagrees with the Go generator, the Go generator is right.
+ * Port of the OpenFront map generator's removal passes
+ * (packages/engine-lib/src/mapgen/SmallBodies.ts: removeSmallBodies; before OpenFrontIO#6564,
+ * map-generator/map_generator.go). If this ever disagrees with the generator, the generator is right.
  */
 import { LAND, VOID, WATER, cloneGrid, cropToMultipleOf4, type MapGrid, type Terrain } from './grid';
 
@@ -36,7 +36,7 @@ class IntBuf {
 
 /**
  * Flood one 4-connected body of `type` starting at `start`. Discovery order of bodies
- * matches Go (column-major scan) so ties for "largest water body" resolve the same way.
+ * matches the generator (column-major scan) so ties for "largest water body" resolve the same way.
  */
 function floodBody(g: MapGrid, start: number, type: number, visited: Uint8Array, buf: IntBuf): number {
   const { width: w, height: h, terrain } = g;

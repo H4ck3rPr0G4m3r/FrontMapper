@@ -22,7 +22,7 @@ export function encodeRGB(g: MapGrid): Uint8Array {
   return out;
 }
 
-/** Decode RGBA pixels with the generator's rules (see map_generator.go GenerateMap). */
+/** Decode RGBA pixels with the generator's rules (see imageTerrain in OpenFront's packages/engine-lib/src/mapgen/GenerateMap.ts). */
 export function decodeRGBA(rgba: Uint8Array, width: number, height: number): MapGrid {
   const g = createGrid(width, height);
   const n = width * height;

@@ -1,9 +1,9 @@
 name: Generator drift
 
-# The Checks tab mirrors OpenFront's Go map generator. This runs the same fixture maps through
-# FrontMapper's prediction and the latest generator every week, and opens an issue when they
-# stop agreeing (and closes it again once they match). Pull requests that touch the port run it
-# too, without opening issues.
+# The Checks tab mirrors OpenFront's map generator (`npm run gen-maps`, TypeScript since
+# OpenFrontIO#6564). This runs the same fixture maps through FrontMapper's prediction and the
+# latest generator every week, and opens an issue when they stop agreeing (and closes it again
+# once they match). Pull requests that touch the port run it too, without opening issues.
 
 on:
   schedule:
@@ -32,10 +32,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-go@v5
-        with:
-          go-version: stable
-          cache: false
       - run: npm ci
       - name: Compare with OpenFront's generator
         id: verify
@@ -61,7 +57,7 @@ jobs:
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const sha = process.env.OFIO_SHA;
             const body = [
-              `The weekly comparison with OpenFrontIO \`${sha.slice(0, 10)}\` failed: FrontMapper's Checks tab no longer predicts exactly what the Go generator deletes, or the generator did not build.`,
+              `The weekly comparison with OpenFrontIO \`${sha.slice(0, 10)}\` failed: FrontMapper's Checks tab no longer predicts exactly what OpenFront's generator deletes, or the generator did not run.`,
               '',
               `Run: ${run}`,
               '',
@@ -69,7 +65,7 @@ jobs:
               tail,
               '```',
               '',
-              'Compare `src/core/generator.ts` with `map-generator/map_generator.go` (removeSmallIslands, processWater) and update the port. Run `npm run verify:generator` locally to check.',
+              'Compare `src/core/generator.ts` with `packages/engine-lib/src/mapgen/` (`SmallBodies.ts`, `imageTerrain` in `GenerateMap.ts`) and update the port; if the generator did not run, check `scripts/gen-maps/` and `scripts/verify-generator/run.mjs`. Run `npm run verify:generator` locally to check.',
             ].join('\n');
             const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
             const existing = open.find((i) => i.title === title && !i.pull_request);

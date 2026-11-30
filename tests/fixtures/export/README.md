@@ -1,8 +1,23 @@
 # Generator round-trip and Indonesia acceptance
 
-`npm run verify:generator` builds the fixture maps in `scripts/verify-generator/make-fixtures.ts`, exports them through the real export code, runs OpenFront's Go map generator on each one, and compares the generator's removal counts with FrontMapper's `simulateExport`.
+`npm run verify:generator` builds the fixture maps in `scripts/verify-generator/make-fixtures.ts`, exports them through the real export code, runs OpenFront's map generator (`npm run gen-maps`) on each one, and compares the generator's removal counts with FrontMapper's `simulateExport`.
 
-## Run on 2026-11-13
+## Run on 2026-11-30
+
+OpenFrontIO replaced the Go generator with a TypeScript one in #6564 (`scripts/gen-maps`, rules in `packages/engine-lib/src/mapgen`). Same counts as the Go run below.
+
+- OpenFrontIO at `e09e84e`
+- Node 24.16, Windows 11
+
+| Map | Islands removed (FrontMapper / OpenFront) | Lakes removed (FrontMapper / OpenFront) | Result |
+| --- | --- | --- | --- |
+| fmblobs | 47 / 47 | 5 / 5 | match |
+| fmlakes | 0 / 0 | 71 / 71 | match |
+| fmvoidlakes | 0 / 0 | 22 / 22 | match |
+| fmislandtouchingvoid | 13 / 13 | 0 / 0 | match |
+| fmnoise (1000×600) | 138 / 138 | 181 / 181 | match |
+
+## Run on 2026-11-13 (Go generator)
 
 - OpenFrontIO at `2f0252d`
 - Go 1.27.4, Windows 11
