@@ -8,6 +8,7 @@ import type { EditorController } from './controller';
 import { acceptedChecks } from './checks';
 import { busy, meta, nations, project, sources } from './store';
 import { exportSources } from './earthNationOps';
+import { countUse } from './usage';
 
 export const TOOL_VERSION: string = pkg.version;
 
@@ -64,6 +65,7 @@ export async function exportMap(controller: EditorController | null) {
     });
     if (res.type === 'error') throw new Error(res.message);
     download(res.zip, `${deriveIds(meta.value.name).folder}.zip`, 'application/zip');
+    countUse('exported-map');
     exportState.value = { phase: 'idle' };
   } catch (err) {
     exportState.value = { phase: 'error', message: err instanceof Error ? err.message : String(err) };

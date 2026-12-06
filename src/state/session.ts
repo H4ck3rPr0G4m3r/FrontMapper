@@ -3,6 +3,7 @@ import { createGrid, type MapGrid } from '../core/grid';
 import { newNationId } from '../core/nations';
 import type { ProjectState } from '../core/project';
 import { analysis, analysisPending } from './analysis';
+import { countUse } from './usage';
 import { acceptedChecks, NO_ACCEPTED } from './checks';
 import { canRedo, canUndo, meta, nations, project, selectedNation, selection, sources, view } from './store';
 
@@ -26,6 +27,7 @@ export function openInEditor(s: ProjectState) {
   sources.value = s.earth ? ['osm', 'terrain-tiles', 'geoboundaries', 'natural-earth', 'geonames'] : [];
   project.value = { id: s.id, grid: s.grid, earth: s.earth, georef: s.georef, camera: s.camera };
   screen.value = 'editor';
+  countUse('opened-editor');
 }
 
 /** A new all-water map, size snapped to multiples of 4. */
