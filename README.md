@@ -42,6 +42,13 @@ built file in its precache list). After one visit the editor, the start screen, 
 heightmap import work without a connection; Earth conversion still needs one (satellite imagery,
 elevation tiles and detailed borders load on demand). Dev mode has no service worker.
 
+## Usage counts
+
+The deployed site counts visits with [GoatCounter](https://www.goatcounter.com) (`src/state/usage.ts`):
+one page view per visit, plus an event when someone opens a map in the editor, converts a map from
+Earth or exports a map. It sets no cookies, stores no IP addresses and sends nothing about the maps.
+Dev mode and localhost never load it, and an ad blocker or no connection just means no count.
+
 ## How Earth conversion works
 
 1. **Coastlines:** water polygons from the OpenFreeMap `water` layer (OpenStreetMap), rasterised at the map's resolution.

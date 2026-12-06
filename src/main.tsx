@@ -6,6 +6,8 @@ import '@fontsource-variable/geist-mono';
 import './ui/theme.css';
 import { App } from './ui/App';
 import { watchConnection } from './state/offline';
+import { startUsageCount } from './state/usage';
 
 watchConnection();
+startUsageCount();
 render(<App />, document.getElementById('app')!);

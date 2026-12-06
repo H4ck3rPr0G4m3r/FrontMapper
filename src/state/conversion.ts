@@ -7,6 +7,7 @@ import { countriesLow, curve, customRegions, earthOps, frameSize, provincesByCou
 import { placeByLonLat } from '../earth/earthNations';
 import type { ProjectState } from '../core/project';
 import { openInEditor, screen } from './session';
+import { countUse } from './usage';
 
 export type ConvertStatus =
   | { phase: 'running'; title: string; step: ConvertStep; done: number; total: number; finished: ConvertStep[] }
@@ -76,6 +77,7 @@ export function startConvert() {
       const { grid } = m.result;
       const earth = { ops: req.ops, frameSize: req.fs, curve: req.curve, regions: regions.length ? regions : undefined };
       reconverting.value = null;
+      countUse('converted-earth');
       // Re-converting keeps the map's identity, info and nations; Earth nations follow their lon/lat.
       if (prev) openInEditor({ id: prev.id, grid, meta: prev.meta, nations: placeByLonLat(prev.nations, req.fs), earth, accepted: prev.accepted });
       else openInEditor({ id: newNationId(), grid, meta: { name: title, categories: [] }, nations: [], earth });
