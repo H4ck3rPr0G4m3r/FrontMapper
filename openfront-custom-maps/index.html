@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to make and host a custom map on OpenFront | FrontMapper</title>
+    <meta name="description" content="Make your own OpenFront map from real Earth data or from scratch with FrontMapper, then publish it in OpenFront's scenario editor and play it solo or host a lobby on it. Free, in your browser." />
+    <meta name="author" content="H4ck3rPr0G4m3r" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://h4ck3rpr0g4m3r.github.io/FrontMapper/openfront-custom-maps/" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <meta name="theme-color" content="#1f1f1f" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FrontMapper" />
+    <meta property="og:title" content="How to make and host a custom map on OpenFront" />
+    <meta property="og:description" content="Build an OpenFront map in FrontMapper, publish it in OpenFront's scenario editor, then play it solo or host a lobby on it." />
+    <meta property="og:url" content="https://h4ck3rpr0g4m3r.github.io/FrontMapper/openfront-custom-maps/" />
+    <meta property="og:image" content="https://h4ck3rpr0g4m3r.github.io/FrontMapper/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A generated island map with seven nations in the FrontMapper editor" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "How to make and host a custom map on OpenFront",
+        "description": "Make an OpenFront map with FrontMapper, publish it in OpenFront's scenario editor, and play it solo or host a lobby on it.",
+        "image": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/og.jpg",
+        "url": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/openfront-custom-maps/",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "author": { "@type": "Person", "name": "H4ck3rPr0G4m3r", "url": "https://github.com/H4ck3rPr0G4m3r" },
+        "about": [{ "@type": "VideoGame", "name": "OpenFront", "url": "https://openfront.io" }],
+        "mainEntityOfPage": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/openfront-custom-maps/"
+      }
+    </script>
+    <script type="module" src="./guide.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#steps">Skip to the steps</a>
+    <header class="g-nav">
+      <a class="g-brand" href="../">
+        <i aria-hidden="true" class="ph-bold ph-map-trifold"></i>
+        FrontMapper
+      </a>
+      <a class="btn primary" href="../">Open FrontMapper</a>
+    </header>
+
+    <main>
+      <section class="g-hero">
+        <div class="g-hero-text">
+          <h1>Make your own OpenFront map, then host it</h1>
+          <p class="g-lead">
+            Build a map from real coastlines, borders and cities, or from scratch. Publish it in OpenFront and play it solo or
+            host a lobby on it. Free, and it runs in your browser.
+          </p>
+          <div class="g-ctas">
+            <a class="btn primary lg" href="../">Open FrontMapper</a>
+            <a class="btn lg" href="#steps">See the steps</a>
+          </div>
+        </div>
+        <figure class="g-shot g-hero-shot">
+          <img src="./img/hero.webp" width="1440" height="900" alt="The FrontMapper editor showing a generated island map named Shattered Isles with seven nations placed on it" fetchpriority="high" />
+        </figure>
+      </section>
+
+      <section class="g-steps" id="steps" aria-labelledby="steps-title">
+        <div class="g-steps-text">
+          <h2 id="steps-title">From an idea to a lobby</h2>
+          <ol>
+            <li>
+              <h3>Make the map</h3>
+              <p>
+                Pick countries, provinces or a drawn area on a satellite view, generate continents from a seed, load a
+                heightmap, or paint on a blank map. Then shape it with brushes, rivers, raise and lower, and texture.
+              </p>
+            </li>
+            <li>
+              <h3>Check what survives</h3>
+              <p>
+                The Checks tab shows the islands and lakes OpenFront's generator removes, and nations that would start in
+                water, on a deleted island or boxed in.
+              </p>
+            </li>
+            <li>
+              <h3>Export it for OpenFront</h3>
+              <p>
+                Choose <b>Export</b>, then <b>Play on OpenFront</b>. You get a <code>scenario.json</code> with the terrain and every
+                nation with its flag and spawn point.
+              </p>
+            </li>
+            <li>
+              <h3>Import and publish</h3>
+              <p>
+                In OpenFront's scenario editor, open <b>Advanced</b>, choose <b>Import a scenario file</b> and pick the file. Press
+                <b>Publish</b> and tick <b>Map</b>.
+              </p>
+            </li>
+            <li>
+              <h3>Play or host</h3>
+              <p>
+                Your map is on the <b>Custom</b> tab: start a solo game on it, or pick it in a private lobby and invite friends.
+                Hosts can list that lobby publicly too.
+              </p>
+            </li>
+          </ol>
+          <a class="btn lg" href="https://openfront.io/?scenario-editor=1#modal=scenario-editor" target="_blank" rel="noopener">
+            Open OpenFront's scenario editor
+            <i aria-hidden="true" class="ph ph-arrow-square-out"></i>
+          </a>
+        </div>
+        <div class="g-steps-shots">
+          <figure class="g-shot">
+            <img src="./img/menu.webp" width="560" height="260" loading="lazy" alt="FrontMapper's Export menu with Play on OpenFront and Generator files" />
+            <figcaption>Export, then Play on OpenFront.</figcaption>
+          </figure>
+          <figure class="g-shot">
+            <img src="./img/steps.webp" width="560" height="360" loading="lazy" alt="The next steps FrontMapper shows after the download: open the scenario editor, import the file, publish it as a map, play it" />
+            <figcaption>FrontMapper lists the next steps after the download.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="g-starts" aria-labelledby="starts-title">
+        <h2 id="starts-title">Ways to start a map</h2>
+        <dl>
+          <div>
+            <dt><i aria-hidden="true" class="ph ph-globe-hemisphere-east"></i>From Earth</dt>
+            <dd>
+              Real coastlines and lakes from OpenStreetMap, elevation from terrain tiles, and country and province borders to
+              place nations on cities, countries or provinces.
+            </dd>
+          </div>
+          <div>
+            <dt><i aria-hidden="true" class="ph ph-mountains"></i>Generated</dt>
+            <dd>Continents, coasts and mountain ranges from a seed, with sliders for land, landmasses and mountains.</dd>
+          </div>
+          <div>
+            <dt><i aria-hidden="true" class="ph ph-image"></i>Heightmap</dt>
+            <dd>A greyscale image: dark is low, bright is high, and you choose where the water starts.</dd>
+          </div>
+          <div>
+            <dt><i aria-hidden="true" class="ph ph-paint-brush"></i>Blank</dt>
+            <dd>All water. Paint land, then texture it, or draw a map of your own made-up world.</dd>
+          </div>
+          <div>
+            <dt><i aria-hidden="true" class="ph ph-folder-open"></i>An existing map</dt>
+            <dd>
+              Open an OpenFront map folder (<code>image.png</code> and <code>info.json</code>) and line it up with Earth to place
+              real cities on it.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="g-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>Do I need to pay for anything?</summary>
+          <p>
+            FrontMapper is free. Publishing a map and hosting a lobby on it need OpenFront's Scenario Editor DLC, which comes
+            with OpenFront Deluxe on Steam. Joining a friend's lobby on a custom map is free.
+          </p>
+        </details>
+        <details>
+          <summary>How big can an OpenFront custom map be?</summary>
+          <p>
+            Each side is 100 to 5000 pixels, and a map holds up to 400 nations. FrontMapper warns you before export when a map is
+            outside that, and you can crop or resize it on the Info tab.
+          </p>
+        </details>
+        <details>
+          <summary>What happens to nations that start in water?</summary>
+          <p>
+            OpenFront refuses a file with a spawn point on water, so FrontMapper exports those nations without one and names
+            them. Give each a spawn in the scenario editor (Terrain tab, Nations, Set spawn) before you publish, or move them on
+            FrontMapper's Nations tab first.
+          </p>
+        </details>
+        <details>
+          <summary>Can my map get into OpenFront's own map list?</summary>
+          <p>
+            Yes, by pull request. Export <b>Generator files</b> instead: a zip with <code>image.png</code>, <code>info.json</code>
+            and the credit lines for the map data, ready for <code>map-generator/assets/maps/</code> in the OpenFrontIO repository.
+          </p>
+        </details>
+        <details>
+          <summary>Are custom maps in public matchmaking or ranked games?</summary>
+          <p>
+            No. Custom maps are played solo and in lobbies, which the host can keep private or list publicly.
+          </p>
+        </details>
+        <details>
+          <summary>Does FrontMapper upload my maps?</summary>
+          <p>
+            No. Maps are saved in your browser and leave it only when you export or save them. After one visit, the editor also
+            works offline; only converting from Earth needs a connection.
+          </p>
+        </details>
+      </section>
+
+      <section class="g-end">
+        <h2>Ready to draw the next map?</h2>
+        <a class="btn primary lg" href="../">Open FrontMapper</a>
+      </section>
+    </main>
+
+    <footer class="g-foot">
+      <span>FrontMapper Studio by <a href="https://github.com/H4ck3rPr0G4m3r">H4ck3rPr0G4m3r</a></span>
+      <a href="https://github.com/H4ck3rPr0G4m3r/FrontMapper#licence">Source and licence (AGPL-3.0)</a>
+      <span>A fan-made tool, not affiliated with OpenFront.</span>
+    </footer>
+  </body>
+</html>

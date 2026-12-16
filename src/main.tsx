@@ -10,4 +10,6 @@ import { startUsageCount } from './state/usage';
 
 watchConnection();
 startUsageCount();
-render(<App />, document.getElementById('app')!);
+const root = document.getElementById('app')!;
+root.replaceChildren(); // index.html's text for crawlers
+render(<App />, root);

@@ -229,6 +229,10 @@ export function StartScreen() {
           <i aria-hidden="true" class="ph ph-github-logo" />
           Source and licence (AGPL-3.0)
         </a>
+        <a href={`${import.meta.env.BASE_URL}openfront-custom-maps/`}>
+          <i aria-hidden="true" class="ph ph-play-circle" />
+          Host your map on OpenFront
+        </a>
         <span class="start-foot-ai">Made with the help of AI.</span>
       </footer>
     </main>

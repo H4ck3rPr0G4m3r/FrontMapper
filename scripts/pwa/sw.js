@@ -25,6 +25,7 @@ self.addEventListener('activate', (e) => {
 });
 
 const index = new URL('./index.html', self.registration.scope).href;
+const scopePath = new URL(self.registration.scope).pathname;
 
 /** Serve from any cache (precached files included), refresh `cacheName` in the background. */
 async function staleWhileRevalidate(cacheName, req) {
@@ -44,15 +45,18 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Pages: the network first so a new deploy shows up, the cached app when offline.
+  // Pages: the network first so a new deploy shows up, the cached copy when offline. Only the
+  // app's own page refreshes the cached app; other pages (the guide) come from the precache.
   if (req.mode === 'navigate') {
+    const isApp = url.pathname === scopePath || url.pathname === `${scopePath}index.html`;
+    const page = url.pathname.endsWith('/') ? new URL('index.html', url).href : req;
     e.respondWith(
       fetch(req)
         .then((r) => {
-          if (r.ok) caches.open(SHELL).then((c) => c.put(index, r.clone()));
+          if (r.ok && isApp) caches.open(SHELL).then((c) => c.put(index, r.clone()));
           return r;
         })
-        .catch(() => caches.match(index, { ignoreVary: true })),
+        .catch(async () => (isApp ? undefined : await caches.match(page, { ignoreVary: true })) ?? caches.match(index, { ignoreVary: true })),
     );
     return;
   }
