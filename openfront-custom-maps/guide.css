@@ -1,0 +1,101 @@
+/* Guide page: FrontMapper's Graphite tokens (theme.css), set for reading. Spacing 4/8/12/16/24/32/48/64/96. */
+html, body { height: auto; }
+body { font: 16px/1.6 var(--font); background: var(--app); }
+main { display: flex; flex-direction: column; }
+a { color: inherit; }
+code { font: 500 0.88em var(--mono); padding: 1px 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; overflow-wrap: anywhere; }
+b { font-weight: 600; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; text-wrap: balance; color: var(--txt); }
+h2 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 650; line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+
+.btn.lg { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn { text-decoration: none; }
+
+.skip { position: absolute; left: 16px; top: -48px; padding: 8px 12px; background: var(--sel); color: var(--selTxt); border-radius: var(--r); z-index: 10; text-decoration: none; transition: top .15s var(--ease); }
+.skip:focus { top: 12px; }
+
+.g-nav, main > section, .g-foot { width: min(1200px, 100% - 32px); margin-inline: auto; }
+
+.g-nav { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); }
+.g-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; letter-spacing: -0.02em; text-decoration: none; border-radius: var(--r); }
+.g-brand i { font-size: 20px; }
+
+/* Hero: text left, the real editor right; the next section shows under it at laptop heights. */
+.g-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding: 64px 0 48px; }
+.g-hero h1 { font-size: clamp(34px, 4.4vw, 54px); font-weight: 680; line-height: 1.08; }
+.g-lead { margin-top: 16px; max-width: 46ch; color: var(--dim); font-size: 17px; }
+.g-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+.g-shot { margin: 0; }
+.g-shot img { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 0 0 1px var(--line-hi), 0 24px 48px rgba(0, 0, 0, .45); }
+.g-shot figcaption { margin-top: 8px; color: var(--faint); font-size: 13px; }
+.g-hero-shot img { box-shadow: 0 0 0 1px var(--line-hi), 0 32px 64px rgba(0, 0, 0, .5); }
+
+/* Steps: the list beside the two export screenshots, which stay in view while it scrolls. */
+.g-steps { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.g-steps ol { list-style: none; margin: 32px 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 24px; }
+.g-steps li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 16px; }
+.g-steps li::before {
+  content: counter(step); grid-row: span 2; width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1px solid var(--line-hi); border-radius: 50%; font: 600 12px/1 var(--mono); color: var(--dim);
+}
+.g-steps h3 { font-size: 17px; font-weight: 620; line-height: 28px; }
+.g-steps li p { margin-top: 4px; color: var(--dim); max-width: 60ch; }
+.g-steps li b { color: var(--txt); }
+.g-steps-shots { display: flex; flex-direction: column; gap: 32px; align-self: start; position: sticky; top: 32px; }
+
+/* Ways to start: rows of name and one line, split by hairlines. */
+.g-starts { padding: 64px 0; border-top: 1px solid var(--line); }
+.g-starts dl { margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.g-starts dl > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.g-starts dt { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
+.g-starts dt i { font-size: 18px; margin-top: 3px; color: var(--dim); }
+.g-starts dd { margin: 0; color: var(--dim); text-wrap: pretty; }
+
+/* Questions */
+.g-faq { padding: 64px 0; border-top: 1px solid var(--line); }
+.g-faq > * { max-width: 800px; }
+.g-faq h2 { margin-bottom: 24px; }
+.g-faq details { border-top: 1px solid var(--line); }
+.g-faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.g-faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 4px; cursor: pointer;
+  font-weight: 600; list-style: none; border-radius: var(--r); transition: color .12s var(--ease);
+}
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid var(--dim); border-bottom: 1.5px solid var(--dim);
+  transform: translateY(-2px) rotate(45deg); transition: transform .18s var(--ease);
+}
+.g-faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.g-faq summary:hover { color: #fff; }
+.g-faq details p { padding: 0 4px 16px; color: var(--dim); max-width: 68ch; }
+.g-faq details[open] p { animation: g-reveal .2s var(--ease) both; }
+@keyframes g-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.g-end { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 96px 0; border-top: 1px solid var(--line); text-align: center; }
+
+.g-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }
+.g-foot a { color: var(--dim); text-underline-offset: 3px; }
+.g-foot a:hover { color: var(--txt); }
+.g-foot span:last-child { margin-left: auto; }
+
+@media (max-width: 960px) {
+  .g-hero, .g-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .g-hero { padding: 40px 0 32px; }
+  .g-steps, .g-starts, .g-faq { padding: 48px 0; }
+  .g-steps-shots { position: static; }
+  .g-starts dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .g-starts dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .g-nav .btn { height: 32px; padding: 0 12px; }
+  .g-foot span:last-child { margin-left: 0; }
+  .g-end { padding: 64px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-faq details[open] p { animation-name: g-fade; }
+  .g-faq summary::after, .skip { transition: none; }
+}
+@keyframes g-fade { from { opacity: 0; } to { opacity: 1; } }

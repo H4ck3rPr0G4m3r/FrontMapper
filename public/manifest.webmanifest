@@ -1,7 +1,7 @@
 {
   "name": "FrontMapper",
   "short_name": "FrontMapper",
-  "description": "Map maker for OpenFront",
+  "description": "Map maker for OpenFront: make custom maps from Earth data or from scratch, then play or host them in OpenFront.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

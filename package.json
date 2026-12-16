@@ -13,7 +13,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "data": "node --use-system-ca scripts/data/build-data.mjs",
-    "verify:generator": "node --use-system-ca scripts/verify-generator/run.mjs"
+    "verify:generator": "node --use-system-ca scripts/verify-generator/run.mjs",
+    "verify:scenario": "node --use-system-ca scripts/verify-scenario/run.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

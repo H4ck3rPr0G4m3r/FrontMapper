@@ -3,15 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FrontMapper</title>
+    <title>FrontMapper: OpenFront map maker and custom map editor</title>
+    <meta name="description" content="Make OpenFront maps from real Earth data or from scratch, place nations, see what the generator removes, and export a custom map to play solo or host in OpenFront lobbies. Free, in your browser." />
     <meta name="author" content="H4ck3rPr0G4m3r" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://h4ck3rpr0g4m3r.github.io/FrontMapper/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1f1f1f" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <style>
+      /* Until the app starts: no white flash, and the crawler text set like the start screen. */
+      body { margin: 0; background: #1f1f1f; color: #a6a6a6; font: 14px/1.6 ui-sans-serif, "Segoe UI", system-ui, sans-serif; }
+      .boot { max-width: 640px; margin: 64px auto; padding: 0 16px; }
+      .boot h1 { margin: 0 0 12px; color: #ededed; font-size: 20px; letter-spacing: -0.02em; }
+      .boot p { margin: 0 0 12px; }
+      .boot a { color: #ededed; }
+    </style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FrontMapper" />
+    <meta property="og:title" content="FrontMapper: OpenFront map maker" />
+    <meta property="og:description" content="Make OpenFront maps from real Earth data or from scratch, then play them solo or host a lobby on them in OpenFront." />
+    <meta property="og:url" content="https://h4ck3rpr0g4m3r.github.io/FrontMapper/" />
+    <meta property="og:image" content="https://h4ck3rpr0g4m3r.github.io/FrontMapper/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A generated island map with seven nations in the FrontMapper editor" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FrontMapper",
+        "alternateName": ["FrontMapper Studio", "OpenFront map maker"],
+        "url": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/",
+        "description": "A map maker for OpenFront: convert countries, provinces or a drawn area from Earth data, or start from a generated, heightmap or blank map, place nations, and export a custom map for OpenFront's scenario editor or the map generator.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript and WebGL2",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/og.jpg",
+        "screenshot": "https://h4ck3rpr0g4m3r.github.io/FrontMapper/og.jpg",
+        "author": { "@type": "Person", "name": "H4ck3rPr0G4m3r", "url": "https://github.com/H4ck3rPr0G4m3r" },
+        "license": "https://github.com/H4ck3rPr0G4m3r/FrontMapper/blob/main/LICENSE",
+        "codeRepository": "https://github.com/H4ck3rPr0G4m3r/FrontMapper",
+        "about": { "@type": "VideoGame", "name": "OpenFront", "url": "https://openfront.io" }
+      }
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <!-- Replaced by the app on start. Here for crawlers and link previews that don't run JavaScript. -->
+    <div id="app">
+      <main class="boot">
+        <h1>FrontMapper</h1>
+        <p>
+          A map maker for OpenFront. Convert countries, provinces or a drawn area from Earth data, or start from a generated,
+          heightmap or blank map. Place nations, see what OpenFront's generator removes, and export a custom map to play solo
+          or host a lobby on in OpenFront.
+        </p>
+        <p><a href="openfront-custom-maps/">How to make and host a custom map on OpenFront</a></p>
+        <noscript><p>FrontMapper needs JavaScript and WebGL2.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -2,7 +2,10 @@
 
 By [H4ck3rPr0G4m3r](https://github.com/H4ck3rPr0G4m3r). Licensed under the AGPL-3.0 with an attribution requirement, see [Licence](#licence).
 
-A map maker for [OpenFront](https://openfront.io). Pick countries, provinces or a drawn area on a satellite view and convert it, or start from a blank map. Then touch it up with the editor's tools, check what the game's generator will delete, place nations, and export a zip ready for `map-generator/assets/maps/`.
+A map maker for [OpenFront](https://openfront.io). Pick countries, provinces or a drawn area on a satellite view and convert it, or start from a blank map. Then touch it up with the editor's tools, check what the game's generator will delete, place nations, and export it:
+
+- **Play on OpenFront** downloads a `scenario.json` for OpenFront's scenario editor (New scenario, Advanced, Import a scenario file). Publish it there as a Map, then play it from the Custom tab in Solo or host a lobby on it. See [Hosting on OpenFront](#hosting-on-openfront).
+- **Generator files** downloads a zip ready for `map-generator/assets/maps/`, for adding the map to OpenFront's own list by pull request.
 
 It is a static web app (GitHub Pages). Playing locally and opening the pull request are handled by FrontMapper Companion, a separate download.
 
@@ -25,6 +28,10 @@ Dev-only extras:
   checkout with its dependencies in `.cache/ofio`, runs 5 fixture maps and exits 1 on any
   mismatch. Add `-- --zip path/to/export.zip` to check an exported map too.
 
+- `npm run verify:scenario` reads 5 fixture **Play on OpenFront** exports with OpenFront's own scenario
+  parser (`ScenarioDocumentSchema`), in the same `.cache/ofio` checkout, and exits 1 if the latest
+  OpenFront would refuse one. Add `-- --file path/to/map.scenario.json` to check an exported file too.
+
 Some machines intercept TLS. The npm scripts that reach the network run Node with `--use-system-ca`, so it trusts the Windows/macOS certificate store; they never turn verification off.
 
 ## Deploy
@@ -35,18 +42,51 @@ Some machines intercept TLS. The npm scripts that reach the network run Node wit
 every Monday (and on pull requests that touch `src/core/generator.ts`). When the Checks tab stops
 matching OpenFront's generator it opens an issue, and closes it once they match again.
 
+`.github/workflows/scenario-drift.yml` does the same for **Play on OpenFront** with `npm run verify:scenario`,
+every Monday and on pull requests that touch `src/core/scenario.ts`, under its own issue title.
+
+## Hosting on OpenFront
+
+OpenFront's scenario editor (v0.37) publishes custom maps that anyone can play solo or in a lobby. It imports a
+scenario document (format 2, `src/client/scenario/ScenarioDocument.ts` in OpenFrontIO), which is what
+**Play on OpenFront** writes (`src/core/scenario.ts`):
+
+- The terrain is what the generator would leave (`simulateExport`), so the map plays as the Checks tab and
+  "After export" show it: water `0`, land `0x80 | magnitude`, void `0x9f`.
+- Nations become the map's nations, with their names, flags and spawn points. OpenFront refuses a whole file
+  with a spawn that isn't land, so a nation whose spot isn't land after export gets no spawn, and the export
+  names it so it can be placed in the editor (Terrain tab, Nations, Set spawn).
+- The name is the map's canonical name (at most 29 characters of letters, numbers, spaces and `( ) . -`), and
+  the description carries the data credits the map's sources need.
+- OpenFront's limits are checked before export: each side 100 to 5000 px, at most 400 nations.
+
+Publishing and hosting need OpenFront's Scenario Editor DLC (OpenFront Deluxe on Steam); joining a lobby
+doesn't. The editor opens on the web at `https://openfront.io/?scenario-editor=1#modal=scenario-editor`.
+
+## Search
+
+`index.html` carries the description, Open Graph image (`public/og.jpg`) and `WebApplication` structured data,
+plus a short text that the app replaces on start, for crawlers that don't run JavaScript. The guide at
+`openfront-custom-maps/` is a second, static Vite page (see `vite.config.ts`) that answers "how do I make and
+host a custom OpenFront map" without the app running. `public/sitemap.xml` lists both pages.
+
+GitHub Pages serves no root `robots.txt` for this site, so the sitemap reaches Google through
+[Search Console](https://search.google.com/search-console): add a URL-prefix property for
+`https://h4ck3rpr0g4m3r.github.io/FrontMapper/`, verify it with the HTML-file method (put the file in
+`public/`), and submit `sitemap.xml`. Update `lastmod` in the sitemap when a page changes a lot.
+
 ## Offline
 
 The production build ships a service worker (`scripts/pwa/`, generated at build time with every
 built file in its precache list). After one visit the editor, the start screen, map generation and
-heightmap import work without a connection; Earth conversion still needs one (satellite imagery,
+heightmap import work without a connection, and so does the guide page; Earth conversion still needs one (satellite imagery,
 elevation tiles and detailed borders load on demand). Dev mode has no service worker.
 
 ## Usage counts
 
 The deployed site counts visits with [GoatCounter](https://www.goatcounter.com) (`src/state/usage.ts`):
 one page view per visit, plus an event when someone opens a map in the editor, converts a map from
-Earth or exports a map. It sets no cookies, stores no IP addresses and sends nothing about the maps.
+Earth, or exports a map (for a pull request, or for OpenFront's custom maps). It sets no cookies, stores no IP addresses and sends nothing about the maps.
 Dev mode and localhost never load it, and an ad blocker or no connection just means no count.
 
 ## How Earth conversion works

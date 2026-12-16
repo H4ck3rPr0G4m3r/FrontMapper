@@ -11,6 +11,7 @@ const EVENTS = {
   'opened-editor': 'Opened a map in the editor',
   'converted-earth': 'Converted a map from Earth',
   'exported-map': 'Exported a map',
+  'exported-openfront': 'Exported a map for OpenFront custom maps',
 } as const;
 export type UsageEvent = keyof typeof EVENTS;
 
