@@ -13,6 +13,7 @@ on:
     paths:
       - src/core/generator.ts
       - scripts/verify-generator/**
+      - scripts/ofio.mjs
       - .github/workflows/generator-drift.yml
 
 permissions:

@@ -9,43 +9,14 @@
  * and resets, and runs its own `npm run gen-maps` tool (scripts/gen-maps, TypeScript since
  * OpenFrontIO#6564; the rules live in packages/engine-lib/src/mapgen).
  */
-import { createHash } from 'node:crypto';
-import { execFileSync, execSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { unzipSync } from 'fflate';
 import { runnerImport } from 'vite';
+import { checkout, installDeps, ofio, resetCheckout, root, tsx } from '../ofio.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const cache = join(root, '.cache');
-const ofio = join(cache, 'ofio');
 const gen = join(ofio, 'map-generator');
-
-function checkout() {
-  mkdirSync(cache, { recursive: true });
-  const git = (...a) => execFileSync('git', a, { stdio: 'inherit' });
-  if (!existsSync(join(ofio, '.git'))) git('clone', '--depth', '1', 'https://github.com/openfrontio/OpenFrontIO.git', ofio);
-  else {
-    git('-C', ofio, 'fetch', '--depth', '1', 'origin', 'HEAD');
-    git('-C', ofio, 'reset', '--hard', 'FETCH_HEAD');
-  }
-  git('-C', ofio, 'clean', '-fdq');
-}
-
-/**
- * OpenFront's own dependencies, which gen-maps runs on (tsx, its workspace packages, oxfmt).
- * Reinstalled only when its lockfile changes. Its .npmrc sets engine-strict to a narrow npm
- * range; the generator doesn't depend on the npm version, so that check is turned off here.
- */
-function installDeps() {
-  const lock = createHash('sha256').update(readFileSync(join(ofio, 'package-lock.json'))).digest('hex');
-  const stamp = join(ofio, 'node_modules', '.fm-lock');
-  if (existsSync(stamp) && readFileSync(stamp, 'utf8') === lock) return;
-  console.log('Installing OpenFrontIO dependencies...');
-  execSync('npm ci --ignore-scripts --no-audit --no-fund --engine-strict=false', { cwd: ofio, stdio: 'inherit' });
-  writeFileSync(stamp, lock);
-}
 
 /** Maps from an exported zip: its folder plus the counts the Checks tab showed (frontmapper.json). */
 function fromZip(path) {
@@ -64,7 +35,6 @@ installDeps();
 const { module } = await runnerImport(join(root, 'scripts/verify-generator/make-fixtures.ts'), { root, configFile: false, logLevel: 'error' });
 const maps = [...(await module.buildFixtures()), ...zips.map(fromZip)];
 
-const tsx = join(ofio, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 const rows = [];
 for (const m of maps) {
   const dir = join(gen, 'assets', 'maps', m.folder);
@@ -83,8 +53,7 @@ for (const m of maps) {
   rows.push({ map: m.folder, ok, ms: Date.now() - t0, expected: m.expected, got, status: r.status });
 }
 // gen-maps also rewrites resources/, Maps.gen.ts and en.json; put the checkout back.
-execFileSync('git', ['-C', ofio, 'clean', '-fdq'], { stdio: 'inherit' });
-execFileSync('git', ['-C', ofio, 'checkout', '--', '.'], { stdio: 'inherit' });
+resetCheckout();
 
 const pad = (s, n) => String(s).padEnd(n);
 console.log(`\n${pad('Map', 28)}${pad('Islands (FM / OF)', 20)}${pad('Lakes (FM / OF)', 20)}Result`);

@@ -1,0 +1,85 @@
+name: OpenFront import check
+
+# "Play on OpenFront" exports a scenario.json that OpenFront's scenario editor imports
+# (New scenario > Advanced > Import a scenario file). This reads fixture exports with OpenFront's
+# own parser every week, and opens an issue when the latest OpenFront would refuse them (and
+# closes it again once it imports them). Pull requests that touch the export run it too.
+
+on:
+  schedule:
+    - cron: '47 6 * * 1' # Mondays, 06:47 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - src/core/scenario.ts
+      - src/core/generator.ts
+      - scripts/verify-scenario/**
+      - scripts/ofio.mjs
+      - .github/workflows/scenario-drift.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: scenario-drift
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Import FrontMapper's exports with OpenFront's parser
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run verify:scenario 2>&1 | tee verify.log
+      - name: OpenFront commit checked
+        if: always()
+        id: ofio
+        run: echo "sha=$(git -C .cache/ofio rev-parse HEAD 2>/dev/null || echo unknown)" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue
+        if: failure() && github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          OFIO_SHA: ${{ steps.ofio.outputs.sha }}
+        with:
+          script: |
+            const fs = require('fs');
+            const log = fs.existsSync('verify.log') ? fs.readFileSync('verify.log', 'utf8') : '(no log)';
+            const tail = log.trim().split('\n').slice(-30).join('\n');
+            const title = "OpenFront's scenario editor no longer imports Play on OpenFront exports";
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const sha = process.env.OFIO_SHA;
+            const body = [
+              `The weekly check against OpenFrontIO \`${sha.slice(0, 10)}\` failed: its scenario editor would refuse FrontMapper's scenario.json, or the check did not run.`,
+              '',
+              `Run: ${run}`,
+              '',
+              '```',
+              tail,
+              '```',
+              '',
+              "Compare `src/core/scenario.ts` with OpenFront's `src/client/scenario/ScenarioDocument.ts` (`StoredDocumentSchema`, `SCENARIO_FORMAT`) and `MapManifestSchema`'s name rule, and update the export. Run `npm run verify:scenario` locally to check.",
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
+            const existing = open.find((i) => i.title === title && !i.pull_request);
+            if (existing) await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body });
+      - name: Close the issue once it imports again
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "OpenFront's scenario editor no longer imports Play on OpenFront exports";
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
+            for (const i of open.filter((i) => i.title === title && !i.pull_request)) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: "OpenFront's scenario editor imports the exports again." });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }

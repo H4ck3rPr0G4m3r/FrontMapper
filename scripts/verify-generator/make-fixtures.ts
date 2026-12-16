@@ -98,7 +98,7 @@ function noise(): MapGrid {
   return g;
 }
 
-const MAPS: [string, () => MapGrid][] = [
+export const MAPS: [string, () => MapGrid][] = [
   ['FM Blobs', blobs],
   ['FM Lakes', lakes],
   ['FM Void Lakes', voidLakes],
