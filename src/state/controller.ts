@@ -22,7 +22,7 @@ import type { Renderer } from '../render/renderer';
 import type { PointerInfo } from '../ui/editor/EditorCanvas';
 import { newNationId, type Nation } from '../core/nations';
 import {
-  brushDiameter, busy, camera, canPaste, canRedo, canUndo, floating, nations, paint, project, raiseAmount, revision, riverPreview, riverStatus, riverWidth,
+  brushDiameter, busy, camera, nationHistory, setNations, canPaste, canRedo, canUndo, floating, nations, paint, project, raiseAmount, revision, riverPreview, riverStatus, riverWidth,
   selectedNation, selection, spacePan, symmetry, textureOpts, tool, view, wandOpts, zoom,
 } from './store';
 
@@ -54,6 +54,8 @@ export class EditorController {
   private stroke: { last: { x: number; y: number }; seed: number; start: { x: number; y: number } } | null = null;
   private selectDrag: { start: { x: number; y: number }; base: Selection; op: SelectOp } | null = null;
   private dragNation: string | null = null;
+  /** Nation list when the current drag began, for one undo step per drag. */
+  private dragFrom: Nation[] | null = null;
   private float: Float | null = null;
   private floatDrag: { start: { x: number; y: number }; x: number; y: number } | null = null;
   private clipboard: Patch | null = null;
@@ -70,6 +72,11 @@ export class EditorController {
 
   constructor(readonly grid: MapGrid) {
     this.history = new History(grid);
+    this.history.onNations = (list) => {
+      nations.value = list;
+      if (selectedNation.value && !list.some((n) => n.id === selectedNation.value)) selectedNation.value = null;
+    };
+    nationHistory.current = this.history;
     floating.value = false;
     canPaste.value = false;
     riverPreview.value = null;
@@ -146,16 +153,20 @@ export class EditorController {
       if (hit) {
         selectedNation.value = hit;
         this.dragNation = hit;
+        this.dragFrom = nations.value;
       } else if (inMap(g, c)) {
         const id = newNationId();
         const list = nations.value;
         let k = list.length + 1;
         while (list.some((n) => n.name === `Nation ${k}`)) k++;
-        nations.value = [...list, { id, name: `Nation ${k}`, x: c.x, y: c.y, flag: '', source: 'custom', ...this.earthPos(c.x, c.y) }];
+        setNations('Add nation', [...list, { id, name: `Nation ${k}`, x: c.x, y: c.y, flag: '', source: 'custom', ...this.earthPos(c.x, c.y) }]);
         selectedNation.value = id;
         this.dragNation = id;
       }
-      if (this.dragNation) this.onNationPicked?.();
+      if (this.dragNation) {
+        if (!hit) this.dragFrom = nations.value;
+        this.onNationPicked?.();
+      }
       return;
     }
     if (!inMap(g, c)) return;
@@ -225,6 +236,7 @@ export class EditorController {
     }
     if (this.dragNation) {
       this.dragNation = null;
+      this.endNationDrag();
       return;
     }
     if (this.selectDrag) {
@@ -272,6 +284,7 @@ export class EditorController {
 
   /** Abandon whatever the pointer was doing (pointer cancelled, window lost focus). */
   cancelPointer() {
+    if (this.dragNation) this.endNationDrag();
     this.dragNation = null;
     this.selectDrag = null;
     this.floatDrag = null;
@@ -288,6 +301,14 @@ export class EditorController {
     if (!r || !n) return;
     r.camera = { x: n.x + 0.5, y: n.y + 0.5, zoom: Math.max(r.camera.zoom, 2) };
     r.cameraChanged();
+  }
+
+  private endNationDrag() {
+    const from = this.dragFrom;
+    this.dragFrom = null;
+    if (!from || from === nations.value) return;
+    this.history.recordNations('Move nation', from, nations.value);
+    this.afterChange();
   }
 
   undo() {
