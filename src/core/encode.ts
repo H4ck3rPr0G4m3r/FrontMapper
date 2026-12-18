@@ -45,9 +45,33 @@ export function encodeImagePng(g: MapGrid): Uint8Array {
   return encode({ width: g.width, height: g.height, data: encodeRGB(g), channels: 3, depth: 8 });
 }
 
+/** Most pixels an imported image may have (decoding holds several copies in memory). */
+export const MAX_IMPORT_PX = 12_000_000;
+
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+/** Width and height from the IHDR chunk, without decoding; null if this is not a PNG. */
+export function pngSize(bytes: Uint8Array): { width: number; height: number } | null {
+  if (bytes.length < 24 || PNG_SIGNATURE.some((b, i) => bytes[i] !== b)) return null;
+  if (String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]) !== 'IHDR') return null;
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: v.getUint32(16), height: v.getUint32(20) };
+}
+
 /** Decode any 8/16-bit PNG (grey, grey+alpha, RGB, RGBA, palette) into a grid. */
 export function decodeImagePng(bytes: Uint8Array): MapGrid {
-  const img = decode(bytes);
+  const size = pngSize(bytes);
+  if (!size) throw new Error('image.png is not a PNG image.');
+  if (size.width < 1 || size.height < 1) throw new Error('image.png has no pixels.');
+  if (size.width * size.height > MAX_IMPORT_PX) {
+    throw new Error(`image.png is ${size.width} x ${size.height} (${(size.width * size.height / 1e6).toFixed(1)} million pixels). The limit is ${MAX_IMPORT_PX / 1e6} million.`);
+  }
+  let img: ReturnType<typeof decode>;
+  try {
+    img = decode(bytes);
+  } catch {
+    throw new Error('image.png is damaged and could not be read.');
+  }
   const { width, height } = img;
   const n = width * height;
   const rgba = new Uint8Array(n * 4);

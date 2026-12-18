@@ -3,6 +3,7 @@ import { tileColor } from '../../core/colors';
 import type { MapGrid } from '../../core/grid';
 import { DEFAULT_GEN, generateMap, heightmapToGrid, luminance, type GenOpts } from '../../core/procgen';
 import { formatCount, sizeProblem, sizeTier } from '../../core/size';
+import { MAX_IMPORT_PX } from '../../core/encode';
 import { newBlankMap, openNewGrid } from '../../state/session';
 import type { GenerateRequest, GenerateResponse } from '../../workers/generate.worker';
 
@@ -16,7 +17,7 @@ const PRESETS: [number, number][] = [
 const PREVIEW_W = 432;
 const PREVIEW_H = 200;
 /** Largest map a heightmap is sized to by default (it can be changed after). */
-const HM_MAX_PX = 12_000_000;
+const HM_MAX_PX = MAX_IMPORT_PX;
 
 const snap4 = (v: number) => Math.max(4, Math.round(v / 4) * 4);
 
