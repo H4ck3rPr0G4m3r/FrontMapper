@@ -36,6 +36,14 @@ describe('decodeRGBA', () => {
 });
 
 describe('PNG round trip', () => {
+  it('rejects oversized imports from the header before decoding pixels', () => {
+    const header = encodeImagePng(createGrid(1, 1)).slice(0, 24);
+    const view = new DataView(header.buffer);
+    view.setUint32(16, 4000);
+    view.setUint32(20, 3001);
+    expect(() => decodeImagePng(header)).toThrow(/limit is 12 million/);
+  });
+
   it('decodeImagePng(encodeImagePng(g)) equals g', () => {
     const g = createGrid(64, 48);
     let s = 12345;

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { decode } from 'fast-png';
 import { unzipSync, strFromU8 } from 'fflate';
 import { LAND, createGrid } from '../../src/core/grid';
 import { decodeImagePng, encodeImagePng } from '../../src/core/encode';
@@ -63,8 +64,12 @@ describe('creditsSnippet', () => {
 describe('large maps', () => {
   it.skipIf(!process.env.BENCH)('encodes a 10000x5000 map without canvas', () => {
     const g = createGrid(10000, 5000);
+    g.terrain[g.terrain.length - 1] = LAND;
     const png = encodeImagePng(g);
-    const back = decodeImagePng(png);
-    expect([back.width, back.height]).toEqual([10000, 5000]);
+    // Exports can exceed the editor's import limit. Verify the PNG directly.
+    const { width, height, data } = decode(png, { checkCrc: true });
+    expect([width, height]).toEqual([10000, 5000]);
+    expect(data.length).toBe(width * height * 3);
+    expect(Array.from(data.slice(-3))).toEqual([140, 140, 140]);
   }, 120_000);
 });
