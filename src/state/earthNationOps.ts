@@ -6,7 +6,7 @@ import type { PickMethod } from '../earth/cityPicks';
 import { fitGeoref } from '../earth/georef';
 import type { NationsWorkerRequest, NationsWorkerResponse } from '../workers/nations.worker';
 import { flagCodes, loadFlags } from './flags';
-import { nations, project, selectedNation, type EditorProject } from './store';
+import { nations, project, selectedNation, setNations, type EditorProject } from './store';
 
 export type { EarthNationSource } from '../earth/placeNations';
 
@@ -82,7 +82,7 @@ export async function nationsFromEarth(source: EarthNationSource) {
       regions: p.earth?.regions,
     });
     if (project.value?.id !== p.id) return;
-    nations.value = [...nations.value.filter((n) => n.source !== source), ...made];
+    setNations('Place nations', [...nations.value.filter((n) => n.source !== source), ...made]);
     if (selectedNation.value && !nations.value.some((n) => n.id === selectedNation.value)) selectedNation.value = null;
     const [one, many] = LABEL[source];
     earthNationsNote.value = { source, text: (made.length ? `Placed ${made.length} ${made.length === 1 ? one : many}.` : `No ${many} on this map's land.`) + skippedText(skipped) };
@@ -138,7 +138,7 @@ export function rerollCityPicks(count: number) {
 export function placeCityPicks() {
   const picks = cityPicks.value;
   if (!picks) return;
-  nations.value = [...nations.value.filter((n) => n.source !== 'city'), ...picks.nations];
+  setNations('Place cities', [...nations.value.filter((n) => n.source !== 'city'), ...picks.nations]);
   if (selectedNation.value && !nations.value.some((n) => n.id === selectedNation.value)) selectedNation.value = null;
   cityPicks.value = null;
   earthNationsNote.value = { source: 'city', text: `Placed ${picks.nations.length} ${picks.nations.length === 1 ? 'city' : 'cities'}.` };

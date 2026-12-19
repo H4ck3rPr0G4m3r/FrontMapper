@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals';
 import type { MapGrid } from '../core/grid';
+import type { History } from '../core/history';
 import type { Nation } from '../core/nations';
 import type { MapMeta } from '../core/info';
 import type { EarthSource } from '../core/project';
@@ -70,6 +71,19 @@ export const busy = signal(false);
 
 /** Nations of the open map, and the one selected in the list or on the map. */
 export const nations = signal<Nation[]>([]);
+/** The open map's history, so nation edits made outside the controller can be undone too. */
+export const nationHistory: { current: History | null } = { current: null };
+
+/** Change the nation list as one undo step. */
+export function setNations(label: string, next: Nation[]) {
+  const before = nations.value;
+  nations.value = next;
+  const h = nationHistory.current;
+  if (!h) return;
+  h.recordNations(label, before, next);
+  canUndo.value = h.canUndo;
+  canRedo.value = h.canRedo;
+}
 export const selectedNation = signal<string | null>(null);
 
 /** info.json details of the open map. */

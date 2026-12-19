@@ -7,7 +7,7 @@ import { issuesByNation } from '../../state/nationChecks';
 import { CrowdedFix } from './CrowdedFix';
 import { spawnRooms } from '../../state/spawnRoom';
 import { formatCount } from '../../core/size';
-import { meta, nations, project, selectedNation, tool } from '../../state/store';
+import { meta, nations, project, selectedNation, setNations, tool } from '../../state/store';
 import {
   cityMode, cityPicks, cityThreshold, dropCityPicks, earthNationsBusy, earthNationsNote, nationsFromEarth, pickSettings, picking, placeCityPicks, previewCityPicks,
   rerollCityPicks, hasEarthTarget, type EarthNationSource,
@@ -169,7 +169,7 @@ const NationRow = memo(function NationRow({ n, selected, issueKinds, controller 
         {issues && <span class="sq" title={issues.map((i) => ISSUE_TEXT[i.kind]).join('\n')} />}
         <button class="icon-btn sm" title="Delete nation" aria-label={`Delete ${n.name}`} onClick={(e) => {
           e.stopPropagation();
-          nations.value = nations.value.filter((v) => v.id !== n.id);
+          setNations('Delete nation', nations.value.filter((v) => v.id !== n.id));
           if (selectedNation.value === n.id) selectedNation.value = null;
         }}>
           <i aria-hidden="true" class="ph ph-trash" />

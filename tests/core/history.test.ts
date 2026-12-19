@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { LAND, createGrid } from '../../src/core/grid';
 import { History } from '../../src/core/history';
 import { inSelection } from '../../src/core/selection';
+import type { Nation } from '../../src/core/nations';
 
 const SEG_BYTES = 256 * 256 * 4; // before + after, terrain + mag
 
@@ -79,5 +80,72 @@ describe('inSelection', () => {
     expect(inSelection(s, 10, 10)).toBe(true);
     expect(inSelection(s, 14, 14)).toBe(true);
     expect(inSelection(s, 15, 10)).toBe(false);
+  });
+});
+
+describe('History nations', () => {
+  const nat = (id: string, x: number, y: number): Nation => ({ id, name: id, x, y, flag: '', source: 'custom' });
+
+  function setup() {
+    const g = createGrid(300, 300);
+    const h = new History(g);
+    const state = { list: [] as Nation[] };
+    h.onNations = (l) => { state.list = l; };
+    const set = (label: string, next: typeof state.list) => {
+      h.recordNations(label, state.list, next);
+      state.list = next;
+    };
+    return { g, h, state, set };
+  }
+
+  it('undoes and redoes add, move, delete and bulk generate', () => {
+    const { h, state, set } = setup();
+    const a = nat('a', 1, 1);
+    set('Add nation', [a]);
+    set('Move nation', [{ ...a, x: 5, y: 6 }]);
+    set('Delete nation', []);
+    const gen = [nat('c1', 2, 2), nat('c2', 3, 3)];
+    set('Place nations', gen);
+
+    h.undo();
+    expect(state.list).toEqual([]);
+    h.undo();
+    expect(state.list).toEqual([{ ...a, x: 5, y: 6 }]);
+    h.undo();
+    expect(state.list).toEqual([a]);
+    h.undo();
+    expect(state.list).toEqual([]);
+    expect(h.canUndo).toBe(false);
+
+    h.redo();
+    expect(state.list).toEqual([a]);
+    h.redo();
+    h.redo();
+    expect(state.list).toEqual([]);
+    h.redo();
+    expect(state.list).toEqual(gen);
+    expect(h.canRedo).toBe(false);
+  });
+
+  it('interleaves with terrain edits and a new edit clears redo', () => {
+    const { g, h, state, set } = setup();
+    set('Add nation', [nat('a', 1, 1)]);
+    h.begin('paint');
+    h.touch(0);
+    g.terrain[3] = LAND;
+    h.commit();
+    h.undo();
+    expect(g.terrain[3]).toBe(0);
+    expect(state.list).toHaveLength(1);
+    set('Delete nation', []);
+    expect(h.canRedo).toBe(false);
+    h.undo();
+    expect(state.list).toHaveLength(1);
+  });
+
+  it('ignores an unchanged list', () => {
+    const { h, state } = setup();
+    h.recordNations('x', state.list, state.list);
+    expect(h.canUndo).toBe(false);
   });
 });

@@ -1,5 +1,6 @@
 import type { MapGrid } from './grid';
 import { segmentRect } from './segments';
+import type { Nation } from './nations';
 
 interface SegPatch {
   seg: number;
@@ -10,6 +11,8 @@ interface SegPatch {
 interface Entry {
   label: string;
   patches: SegPatch[];
+  /** Set on nation edits: the whole list before and after (nation lists are small next to terrain). */
+  nations?: { before: Nation[]; after: Nation[] };
   bytes: number;
 }
 
@@ -23,7 +26,22 @@ export class History {
   private open: { label: string; patches: Map<number, SegPatch> } | null = null;
   private bytes = 0;
 
+  /** Called with the nation list an undo/redo step puts back. */
+  onNations: ((list: Nation[]) => void) | null = null;
+
   constructor(private g: MapGrid, private maxBytes = 512 * 1024 * 1024) {}
+
+  /** Record a nation edit that already happened as one undo step. No-op when nothing changed. */
+  recordNations(label: string, before: Nation[], after: Nation[]) {
+    if (before === after) return;
+    // Lists hold plain objects; ~150 bytes per nation is a fair memory estimate.
+    const bytes = (before.length + after.length) * 150;
+    this.undoStack.push({ label, patches: [], nations: { before, after }, bytes });
+    this.bytes += bytes;
+    for (const e of this.redoStack) this.bytes -= e.bytes;
+    this.redoStack = [];
+    while (this.bytes > this.maxBytes && this.undoStack.length) this.bytes -= this.undoStack.shift()!.bytes;
+  }
 
   get canUndo() {
     return this.undoStack.length > 0;
@@ -79,6 +97,7 @@ export class History {
     const e = this.undoStack.pop();
     if (!e) return [];
     for (const p of e.patches) this.paste(p.seg, p.before);
+    if (e.nations) this.onNations?.(e.nations.before);
     this.redoStack.push(e);
     return e.patches.map((p) => p.seg);
   }
@@ -87,6 +106,7 @@ export class History {
     const e = this.redoStack.pop();
     if (!e) return [];
     for (const p of e.patches) this.paste(p.seg, p.after!);
+    if (e.nations) this.onNations?.(e.nations.after);
     this.undoStack.push(e);
     return e.patches.map((p) => p.seg);
   }

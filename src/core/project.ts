@@ -89,19 +89,34 @@ export function openProject(bytes: Uint8Array): ProjectState {
  * Open an existing OpenFront map (`image.png` + `info.json`). Nations without coordinates
  * (random spawns) are skipped because the editor places every nation explicitly.
  */
-export function importOpenFrontMap(png: Uint8Array, infoJson: string): ProjectState {
+export function importOpenFrontMap(png: Uint8Array, infoJson: string, report?: { droppedNations: number }): ProjectState {
   const grid = cropToMultipleOf4(decodeImagePng(png));
-  const info = JSON.parse(infoJson);
+  let info: any;
+  try {
+    info = JSON.parse(infoJson);
+  } catch {
+    throw new Error('info.json is not valid JSON.');
+  }
+  if (!info || typeof info !== 'object' || Array.isArray(info)) throw new Error('info.json is not a map description (expected an object).');
   const meta: MapMeta = {
-    name: info.display_name ?? info.name ?? 'Imported map',
+    name: typeof (info.display_name ?? info.name) === 'string' ? info.display_name ?? info.name : 'Imported map',
     categories: Array.isArray(info.categories) ? info.categories : [],
   };
   if (info.author) meta.author = info.author;
   if (info.description) meta.description = info.description;
   if (info.themes) meta.themes = info.themes;
   if (info.location) meta.location = info.location;
-  const nations: Nation[] = (info.nations ?? [])
-    .filter((n: any) => Array.isArray(n.coordinates))
-    .map((n: any) => ({ id: newNationId(), name: n.name, x: n.coordinates[0], y: n.coordinates[1], flag: n.flag ?? '', source: 'custom' as const }));
+  const raw: any[] = Array.isArray(info.nations) ? info.nations : [];
+  const nations: Nation[] = [];
+  let dropped = 0;
+  for (const n of raw) {
+    const c = n?.coordinates;
+    if (c === undefined || c === null) continue; // random spawn: skipped by design, not counted
+    const ok = Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1])
+      && c[0] >= 0 && c[1] >= 0 && c[0] < grid.width && c[1] < grid.height;
+    if (!ok) { dropped++; continue; }
+    nations.push({ id: newNationId(), name: typeof n.name === 'string' ? n.name : `Nation ${nations.length + 1}`, x: Math.floor(c[0]), y: Math.floor(c[1]), flag: typeof n.flag === 'string' ? n.flag : '', source: 'custom' });
+  }
+  if (report) report.droppedNations = dropped;
   return { id: newNationId(), grid, meta, nations };
 }
