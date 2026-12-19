@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'preact/compat';
 import { useEffect, useMemo, useRef } from 'preact/hooks';
 import { effect } from '@preact/signals';
 import { AnalysisClient } from '../../state/analysis';
@@ -27,7 +28,6 @@ import { TOOL_KEYS, ToolRail } from './ToolRail';
 import { TopBar } from './TopBar';
 import { TopTools } from './TopTools';
 import { ShortcutSheet, shortcutsOpen } from './ShortcutSheet';
-import { AlignScreen } from '../align/AlignScreen';
 import { alignOpen, closeAlign } from '../../state/alignState';
 import './editor.css';
 
@@ -35,6 +35,8 @@ interface Props {
   /** Called once the renderer exists (other features hook in here). */
   onReady?: (c: EditorController) => void;
 }
+
+const AlignScreen = lazy(() => import('../align/AlignScreen').then((m) => ({ default: m.AlignScreen })));
 
 export function Editor({ onReady }: Props) {
   const p = project.value;
@@ -241,7 +243,11 @@ export function Editor({ onReady }: Props) {
           }}
         />
       </div>
-      {alignOpen.value && <AlignScreen grid={p.grid} />}
+      {alignOpen.value && (
+        <Suspense fallback={null}>
+          <AlignScreen grid={p.grid} />
+        </Suspense>
+      )}
     </div>
   );
 }

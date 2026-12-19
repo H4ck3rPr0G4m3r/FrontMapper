@@ -3,8 +3,9 @@ import { useErrorBoundary } from 'preact/hooks';
 import { backToStart, screen } from '../state/session';
 import { Editor } from './editor/Editor';
 import { StartScreen } from './start/StartScreen';
-import { EarthPicker } from './earth/EarthPicker';
 import { leavePicker, startConvert } from '../state/conversion';
+
+const EarthPicker = lazy(() => import('./earth/EarthPicker').then((m) => ({ default: m.EarthPicker })));
 
 const params = new URLSearchParams(location.search);
 const fixture = import.meta.env.DEV ? params.get('fixture') : null;
@@ -37,6 +38,12 @@ export function App() {
     );
   }
   if (screen.value === 'editor') return <Editor />;
-  if (screen.value === 'earth') return <EarthPicker onBack={leavePicker} onConvert={startConvert} />;
+  if (screen.value === 'earth') {
+    return (
+      <Suspense fallback={null}>
+        <EarthPicker onBack={leavePicker} onConvert={startConvert} />
+      </Suspense>
+    );
+  }
   return <StartScreen />;
 }

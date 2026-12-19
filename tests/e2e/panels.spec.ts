@@ -86,8 +86,10 @@ test('a reference image can be loaded and its opacity changed', async ({ page })
   await (await chooser).setFiles({ name: 'sketch.png', mimeType: 'image/png', buffer: rampPng() });
   await expect(page.getByText('sketch.png')).toBeVisible();
   await expect(page.getByText('50%')).toBeVisible();
-  await page.getByRole('button', { name: 'Hide', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Show', exact: true })).toBeVisible();
+  // Scope to the popover: the Checks tab also renders "Show" buttons once the background analysis lands.
+  const refDialog = page.getByRole('dialog', { name: 'Reference image' });
+  await refDialog.getByRole('button', { name: 'Hide', exact: true }).click();
+  await expect(refDialog.getByRole('button', { name: 'Show', exact: true })).toBeVisible();
 });
 
 test('nations on a hand-made map show their starting room', async ({ page }) => {
